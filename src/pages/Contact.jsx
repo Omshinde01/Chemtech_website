@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LoaderCircle, CircleCheck, CircleAlert, MapPin, Send } from "lucide-react";
 import SEO from "../components/SEO";
+import Reveal from "../components/Reveal";
 import { categories, customCategory } from "../data/productData";
 import { BUSINESS, businessSchema } from "../lib/site";
 
@@ -44,7 +45,7 @@ function Map() {
   return open ? (
     <iframe title={`Map of ${BUSINESS.city}`} src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`} className="h-80 w-full rounded-2xl border border-white/10 grayscale" />
   ) : (
-    <button type="button" onClick={() => setOpen(true)} className="flex h-44 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 text-gray-300 transition hover:bg-white/10">
+    <button type="button" onClick={() => setOpen(true)} className="flex h-44 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 text-gray-300 transition duration-300 hover:scale-[1.01] hover:bg-white/10">
       <MapPin className="text-blue-400" aria-hidden="true" /> Show map of {BUSINESS.city}, {BUSINESS.region}
     </button>
   );
@@ -124,16 +125,16 @@ export default function Contact() {
         schema={[businessSchema, { "@type": "ContactPage", name: "Contact Chemtech Specialty" }]}
       />
 
-      <header className="mx-auto max-w-6xl px-6 pt-28">
+      <Reveal as="header" load className="mx-auto max-w-6xl px-6 pt-28">
         <p className="text-sm uppercase tracking-wider text-blue-400">Contact Us</p>
         <h1 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">Let’s Build Reliable Industrial Solutions Together</h1>
         <p className="mt-6 max-w-4xl leading-relaxed text-gray-300">
           Whether you are looking for investment casting waxes, releasing agents, adhesives, or custom coating solutions, our team is ready to assist you with reliable industrial materials tailored to your manufacturing requirements. We believe in building long-term relationships through quality products, technical support, and consistent service.
         </p>
-      </header>
+      </Reveal>
 
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2">
-        <section aria-labelledby="inquiry-title" className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+      <Reveal load delay={0.15} className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2">
+        <section aria-labelledby="inquiry-title" className="lift rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
           <h2 id="inquiry-title" className="text-2xl font-semibold">Send an Inquiry</h2>
           <p className="mt-3 text-sm text-gray-300">Fill out the form and our team will get back to you shortly.</p>
 
@@ -193,7 +194,7 @@ export default function Contact() {
         </section>
 
         <div className="space-y-6">
-          <section aria-labelledby="info-title" className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <section aria-labelledby="info-title" className="lift rounded-2xl border border-white/10 bg-white/5 p-6">
             <h2 id="info-title" className="text-xl font-semibold text-blue-400">Contact Information</h2>
             <address className="mt-6 space-y-5 not-italic text-gray-200">
               <p><span className="block text-sm uppercase text-gray-400">Email</span><a href={`mailto:${BUSINESS.email}`} className="inline-block py-1 hover:text-blue-400">{BUSINESS.email}</a></p>
@@ -203,7 +204,7 @@ export default function Contact() {
           </section>
           <Map />
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }

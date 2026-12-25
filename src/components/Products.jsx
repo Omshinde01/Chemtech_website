@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
 import wax480 from "../assets/wax-480.webp";
 import wax800 from "../assets/wax-800.webp";
 import release480 from "../assets/release-480.webp";
@@ -51,14 +52,15 @@ const products = [
 export default function Products() {
   return (
     <section id="products" className="bg-[#0B1C2C] px-6 py-24 text-white">
-      <div className="mx-auto max-w-3xl text-center">
+      <Reveal className="mx-auto max-w-3xl text-center">
         <h2 className="text-4xl font-bold">Our Product Solutions</h2>
         <p className="mt-4 text-gray-300">Delivering high-performance materials engineered for industrial precision and reliability.</p>
-      </div>
+      </Reveal>
 
       <div className="mx-auto mt-16 grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {products.map(({ title, desc, img: [small, large, width], alt, link }) => (
-          <Link key={link} to={link} className="group relative block h-72 overflow-hidden rounded-xl border border-white/10">
+        {products.map(({ title, desc, img: [small, large, width], alt, link }, i) => (
+          <Reveal key={link} delay={(i % 3) * 0.1}>
+          <Link to={link} className="group relative block h-72 overflow-hidden rounded-xl border border-white/10">
             <img
               src={small}
               srcSet={`${small} 480w, ${large} ${width}w`}
@@ -70,13 +72,14 @@ export default function Products() {
               decoding="async"
               className="absolute h-full w-full object-cover transition duration-500 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-black/70 transition group-hover:bg-black/60" />
+            <div className="absolute inset-0 bg-black/70 transition group-hover:bg-black/50" />
             <div className="absolute bottom-6 left-6 right-6">
               <h3 className="text-lg font-semibold">{title}</h3>
               <p className="mt-2 text-sm text-gray-200">{desc}</p>
-              <span aria-hidden="true" className="mt-3 block text-sm text-blue-300">Learn more →</span>
+              <span aria-hidden="true" className="mt-3 block text-sm text-blue-300 transition-transform duration-300 group-hover:translate-x-1">Learn more →</span>
             </div>
           </Link>
+          </Reveal>
         ))}
       </div>
     </section>

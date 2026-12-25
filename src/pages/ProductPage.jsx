@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
+import Reveal from "../components/Reveal";
 import ProductCard from "../components/ProductCard";
 import { getCategoryBySlug, getProductBySlug } from "../data/productData";
 import { productGuides } from "../data/productGuides";
@@ -15,10 +16,10 @@ const WHY = [
 
 function Section({ title, children }) {
   return (
-    <section className="mb-12">
+    <Reveal as="section" className="mb-12">
       <h2 className="a-rule mb-4 pb-3 text-[22px] font-bold text-[#F0F6FF]">{title}</h2>
       {children}
-    </section>
+    </Reveal>
   );
 }
 
@@ -40,7 +41,7 @@ export default function ProductPage() {
   const related = [...cat.products.slice(at + 1), ...cat.products.slice(0, at)].slice(0, 3);
 
   return (
-    <div className="bg-[#071523]" style={{ "--accent": cat.accent }}>
+    <div className="overflow-x-clip bg-[#071523]" style={{ "--accent": cat.accent }}>
       <SEO
         title={product.metaTitle}
         description={product.metaDescription}
@@ -58,7 +59,7 @@ export default function ProductPage() {
       />
 
       <div className="mx-auto max-w-[1140px] px-6 pb-20 pt-24 sm:px-8">
-        <header className="mb-12">
+        <Reveal as="header" load className="mb-12">
           <Breadcrumbs items={crumbs} />
           <p className="a-chip mb-6 inline-block rounded px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest">{product.tag}</p>
           <h1 className="mb-5 max-w-[720px] text-3xl font-extrabold leading-tight tracking-tight text-[#F0F6FF] md:text-[52px]">{product.title}</h1>
@@ -67,7 +68,7 @@ export default function ProductPage() {
             <Link to={quote} className="a-solid rounded-lg px-6 py-3 font-bold text-[#071523] hover:brightness-110">Request a Quote for {product.shortTitle} →</Link>
             <Link to={`/${cat.slug}`} className="rounded-lg border border-white/10 bg-white/5 px-6 py-3 font-semibold hover:bg-white/10">← {cat.label}</Link>
           </div>
-        </header>
+        </Reveal>
 
         <div className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
           <div>
@@ -125,7 +126,7 @@ export default function ProductPage() {
             </Section>
           </div>
 
-          <aside className="space-y-6 md:sticky md:top-24">
+          <Reveal as="aside" from="left" className="space-y-6 md:sticky md:top-24">
             <div className="a-card rounded-xl p-5">
               <h2 className="a-text mb-4 text-[13px] font-bold uppercase tracking-wider">Technical Specifications</h2>
               <dl className="divide-y divide-white/5 text-[13px]">
@@ -148,7 +149,7 @@ export default function ProductPage() {
                 <a href={`mailto:${BUSINESS.email}`} className="inline-block py-1 text-blue-400">{BUSINESS.email}</a>
               </address>
             </div>
-          </aside>
+          </Reveal>
         </div>
 
         <section className="mt-16 border-t border-white/5 pt-12">
@@ -156,7 +157,7 @@ export default function ProductPage() {
             Related <Link to={`/${cat.slug}`} className="a-text hover:underline">{cat.label}</Link> Products
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((r) => <ProductCard key={r.slug} product={r} accent={cat.accent} to={`/${cat.slug}/${r.slug}`} />)}
+            {related.map((r, i) => <ProductCard key={r.slug} index={i} product={r} accent={cat.accent} to={`/${cat.slug}/${r.slug}`} />)}
           </div>
         </section>
       </div>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
 
 const CTA = () => {
   return (
@@ -7,7 +8,7 @@ const CTA = () => {
       {/* Background glow */}
       <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 via-transparent to-blue-600/20 blur-2xl"></div>
 
-      <div className="relative max-w-3xl mx-auto">
+      <Reveal from="scale" className="relative max-w-3xl mx-auto">
 
         {/* Heading */}
         <h2 className="text-3xl md:text-4xl font-bold leading-tight">
@@ -40,7 +41,7 @@ const CTA = () => {
 
         </div>
 
-      </div>
+      </Reveal>
     </section>
   );
 };

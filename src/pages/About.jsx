@@ -1,28 +1,31 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import Reveal from "../components/Reveal";
 import { businessSchema } from "../lib/site";
 
 const CRUMBS = [{ name: "Home", path: "/" }, { name: "About", path: "/about" }];
 
-/* Scroll-driven fade in (CSS only, see .reveal) */
-function Reveal({ children, className = "" }) {
-  return <div className={`reveal ${className}`}>{children}</div>;
-}
-
-/* The real value is in the HTML; it counts up once when the page opens. */
+/* The real value is in the HTML; it counts up whenever it scrolls into view. */
 function Counter({ to, suffix = "" }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const start = performance.now();
-    let frame = requestAnimationFrame(function tick(now) {
-      const p = Math.min(1, Math.max(0, now - start) / 1100);
-      el.textContent = `${Math.round(to * p)}${suffix}`;
-      if (p < 1) frame = requestAnimationFrame(tick);
+    let frame;
+    const reset = () => { cancelAnimationFrame(frame); el.textContent = `${to}${suffix}`; };
+    const obs = new IntersectionObserver(([e]) => {
+      reset();
+      if (!e.isIntersecting) return;
+      const start = performance.now();
+      frame = requestAnimationFrame(function tick(now) {
+        const p = Math.min(1, Math.max(0, now - start) / 1100);
+        el.textContent = `${Math.round(to * p)}${suffix}`;
+        if (p < 1) frame = requestAnimationFrame(tick);
+      });
     });
-    return () => { cancelAnimationFrame(frame); el.textContent = `${to}${suffix}`; };
+    obs.observe(el);
+    return () => { obs.disconnect(); reset(); };
   }, [to, suffix]);
   return <span ref={ref}>{`${to}${suffix}`}</span>;
 }
@@ -243,7 +246,7 @@ export default function About() {
         background: "#071523",
         color: "#E8EFF8",
         fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-        overflowX: "hidden",
+        overflowX: "clip",
       }}
     >
       <style>{`
@@ -310,14 +313,14 @@ export default function About() {
 
             {/* Left text */}
             <div>
-              <Reveal>
+              <Reveal repeat load from="left">
                 <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.25)", borderRadius: 4, padding: "5px 14px", fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#60A5FA", marginBottom: 28 }}>
                   <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#60A5FA" }} />
                   About Chemtech Specialty
                 </div>
               </Reveal>
 
-              <Reveal>
+              <Reveal repeat load delay={0.08}>
                 <h1 id="about-hero-heading" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, lineHeight: 1.12, margin: "0 0 24px", color: "#F0F6FF", letterSpacing: "-0.02em" }}>
                   Precision Materials for
                   <span style={{ display: "block", color: "transparent", WebkitBackgroundClip: "text", backgroundClip: "text", backgroundImage: "linear-gradient(90deg, #3B82F6, #22D3EE)" }}>
@@ -326,13 +329,13 @@ export default function About() {
                 </h1>
               </Reveal>
 
-              <Reveal>
+              <Reveal repeat load delay={0.16}>
                 <p style={{ fontSize: 16, color: "#8BAEC9", lineHeight: 1.8, margin: "0 0 36px", maxWidth: 460 }}>
                   Chemtech Specialty delivers high-performance industrial materials engineered for precision manufacturing — from investment casting waxes and release agents to adhesives and protective coatings.
                 </p>
               </Reveal>
 
-              <Reveal>
+              <Reveal repeat load delay={0.24}>
                 <div className="about-stat-row">
                   {stats.map((s, i) => (
                     <div key={i}>
@@ -347,7 +350,7 @@ export default function About() {
             </div>
 
             {/* Right: illustration */}
-            <Reveal>
+            <Reveal repeat load from="right" delay={0.1}>
               <div style={{ position: "relative" }}>
                 <div aria-hidden="true" style={{ position: "absolute", inset: -12, border: "1px solid rgba(59,130,246,0.15)", borderRadius: 20, pointerEvents: "none" }} />
                 <HeroIllustration />
@@ -362,7 +365,7 @@ export default function About() {
         <div style={{ maxWidth: 1140, margin: "0 auto", padding: "80px 24px" }}>
           <div className="about-who-grid">
 
-            <Reveal>
+            <Reveal repeat from="left">
               <div className="about-sticky">
                 <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#3B82F6", marginBottom: 16 }}>Who We Are</div>
                 <h2 id="who-we-are-heading" style={{ fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 700, color: "#F0F6FF", lineHeight: 1.2, margin: 0, letterSpacing: "-0.02em" }}>
@@ -372,17 +375,17 @@ export default function About() {
             </Reveal>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              <Reveal>
+              <Reveal repeat delay={0.08}>
                 <p style={{ fontSize: 16, color: "#8BAEC9", lineHeight: 1.85, margin: 0 }}>
                   We are a manufacturer and supplier of industrial specialty materials, committed to supporting businesses with reliable and high-quality solutions. Our products are developed to meet the demanding requirements of modern industrial environments where consistency and performance are critical.
                 </p>
               </Reveal>
-              <Reveal>
+              <Reveal repeat delay={0.16}>
                 <p style={{ fontSize: 16, color: "#8BAEC9", lineHeight: 1.85, margin: 0 }}>
                   Over time, we have built a deep understanding of manufacturing processes and the challenges that arise within them. This knowledge allows us to provide practical material solutions that improve production efficiency, minimize process issues, and maintain high quality across every run.
                 </p>
               </Reveal>
-              <Reveal>
+              <Reveal repeat delay={0.24}>
                 <div style={{ marginTop: 8, padding: "24px 28px", background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.15)", borderRadius: 12 }}>
                   <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#3B82F6", marginBottom: 16, opacity: 0.8 }}>Industries We Serve</div>
                   <ul style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: 0, padding: 0, listStyle: "none" }} aria-label="Industries served by Chemtech Specialty">
@@ -399,7 +402,7 @@ export default function About() {
 
       {/* ── HOW WE WORK ── */}
       <section style={{ maxWidth: 1140, margin: "0 auto", padding: "96px 32px" }} aria-labelledby="process-heading">
-        <Reveal>
+        <Reveal repeat>
           <div style={{ textAlign: "center", marginBottom: 64 }}>
             <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#22D3EE", marginBottom: 14 }}>Our Process</div>
             <h2 id="process-heading" style={{ fontSize: "clamp(24px, 3vw, 42px)", fontWeight: 700, color: "#F0F6FF", margin: 0, letterSpacing: "-0.02em" }}>How We Work</h2>
@@ -412,7 +415,7 @@ export default function About() {
             {process.map((item, i) => (
               <li key={i}>
                 {/* Alternate left/right slide for each step */}
-                <Reveal>
+                <Reveal repeat from={i % 2 === 0 ? "right" : "left"} delay={i * 0.07}>
                   <div className="about-process-row" style={{ borderBottom: i < process.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
                     <div style={{ display: "flex", justifyContent: "center" }}>
                       <div style={{ width: 56, height: 56, borderRadius: "50%", background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#60A5FA", letterSpacing: "0.05em", flexShrink: 0 }} aria-hidden="true">
@@ -434,7 +437,7 @@ export default function About() {
       {/* ── VALUES ── */}
       <section style={{ borderTop: "1px solid rgba(255,255,255,0.05)", background: "rgba(255,255,255,0.015)", padding: "96px 0" }} aria-labelledby="values-heading">
         <div style={{ maxWidth: 1140, margin: "0 auto", padding: "0 32px" }}>
-          <Reveal>
+          <Reveal repeat>
             <div style={{ marginBottom: 56 }}>
               <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#10B981", marginBottom: 14 }}>Our Values</div>
               <h2 id="values-heading" style={{ fontSize: "clamp(24px, 3vw, 42px)", fontWeight: 700, color: "#F0F6FF", margin: 0, letterSpacing: "-0.02em" }}>What Drives Us</h2>
@@ -443,7 +446,7 @@ export default function About() {
 
           <div className="about-values-grid">
             {values.map((val, i) => (
-              <Reveal key={i}>
+              <Reveal repeat key={i} from="scale" delay={i * 0.12}>
                 <article
                   className="about-val-card"
                   style={{ "--accent": val.accent }}
@@ -462,25 +465,25 @@ export default function About() {
 
       {/* ── CTA ── */}
       <section style={{ maxWidth: 1140, margin: "0 auto", padding: "96px 32px" }} aria-labelledby="cta-heading">
-        <Reveal>
+        <Reveal repeat from="scale">
           <div className="about-cta-pad" style={{ position: "relative", background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.18)", borderRadius: 20, padding: "64px 56px", overflow: "hidden", textAlign: "center" }}>
             <div aria-hidden="true" style={{ position: "absolute", right: -60, bottom: -60, width: 300, height: 300, borderRadius: "50%", background: "radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)", pointerEvents: "none" }} />
             <div aria-hidden="true" style={{ position: "absolute", left: -40, top: -40, width: 200, height: 200, borderRadius: "50%", background: "radial-gradient(circle, rgba(34,211,238,0.06) 0%, transparent 70%)", pointerEvents: "none" }} />
 
-            <Reveal>
+            <Reveal repeat delay={0.05}>
               <div style={{ position: "relative", fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#60A5FA", marginBottom: 20 }}>Looking Ahead</div>
             </Reveal>
-            <Reveal>
+            <Reveal repeat delay={0.12}>
               <h2 id="cta-heading" style={{ position: "relative", fontSize: "clamp(22px, 3vw, 38px)", fontWeight: 700, color: "#F0F6FF", margin: "0 auto 20px", maxWidth: 580, lineHeight: 1.2, letterSpacing: "-0.02em" }}>
                 Driving Innovation Through Industrial Materials
               </h2>
             </Reveal>
-            <Reveal>
+            <Reveal repeat delay={0.18}>
               <p style={{ position: "relative", fontSize: 15, color: "#8BAEC9", lineHeight: 1.8, margin: "0 auto 36px", maxWidth: 560 }}>
                 As industries evolve, we remain committed to innovation, process improvement, and delivering advanced material solutions that support modern manufacturing.
               </p>
             </Reveal>
-            <Reveal>
+            <Reveal repeat delay={0.24}>
               <Link to="/contact" className="relative inline-block rounded-lg bg-blue-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
                 Get in Touch →
               </Link>

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
 
 // `to` is the product page, or the contact page for custom work. The whole card is the link.
-export default function ProductCard({ product, accent, to, cta = "Specifications & details", as: Heading = "h3" }) {
+export default function ProductCard({ product, accent, to, cta = "Specifications & details", as: Heading = "h3", index = 0 }) {
   return (
-    <article className="a-card reveal relative flex flex-col overflow-hidden rounded-xl p-6" style={{ "--accent": accent }}>
-      <span aria-hidden="true" className="a-solid absolute inset-x-0 top-0 h-0.5 opacity-50" />
+    <Reveal as="article" delay={(index % 3) * 0.08} className="a-card group relative flex flex-col overflow-hidden rounded-xl p-6 hover:shadow-[0_8px_32px_rgba(0,0,0,.32)]" style={{ "--accent": accent }}>
+      <span aria-hidden="true" className="a-solid absolute left-0 top-0 h-0.5 w-[28%] opacity-50 transition-all duration-500 group-focus-within:w-full group-focus-within:opacity-100 group-hover:w-full group-hover:opacity-100" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,var(--accent),transparent_65%)] opacity-0 transition-opacity duration-300 group-hover:opacity-[.08]" />
       <span className="a-chip mb-3 self-start rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">{product.tag}</span>
       <Heading className="mb-2 text-[17px] font-bold text-[#E8EFF8]">
         <Link to={to} className="after:absolute after:inset-0">{product.title}</Link>
@@ -18,7 +20,7 @@ export default function ProductCard({ product, accent, to, cta = "Specifications
           </div>
         ))}
       </dl>
-      <span aria-hidden="true" className="a-text mt-auto text-[13px] font-semibold">{cta} →</span>
-    </article>
+      <span aria-hidden="true" className="a-text mt-auto text-[13px] font-semibold transition-transform duration-300 group-hover:translate-x-1">{cta} →</span>
+    </Reveal>
   );
 }
