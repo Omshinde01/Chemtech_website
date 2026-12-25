@@ -38,7 +38,7 @@ export default function Navbar() {
               to={item.path}
               end
               className={({ isActive }) =>
-                `border-b-2 pb-0.5 transition-colors ${isActive ? "border-blue-400 text-white" : "border-transparent text-gray-300 hover:border-blue-400 hover:text-white"}`
+                `relative pb-1 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-blue-400 after:transition-all after:duration-300 ${isActive ? "text-white after:w-full" : "text-gray-300 after:w-0 hover:text-white hover:after:w-full"}`
               }
             >
               {item.name}
@@ -68,7 +68,8 @@ export default function Navbar() {
         </button>
       </div>
 
-      <div id="mobile-menu" hidden={!menuOpen} className="md:hidden">
+      <div id="mobile-menu" inert={!menuOpen} className={`grid transition-[grid-template-rows] duration-300 md:hidden ${menuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden">
         <div className="flex flex-col gap-1 px-6 pb-5 text-sm">
           {navItems.map((item) => (
             <NavLink key={item.path} to={item.path} end onClick={close} className={({ isActive }) => `py-3 ${isActive ? "text-white" : "text-gray-300 hover:text-white"}`}>
@@ -78,6 +79,7 @@ export default function Navbar() {
           <Link to="/contact" onClick={close} className="mt-2 rounded-lg bg-blue-600 px-4 py-3 text-center font-medium text-white hover:bg-blue-700">
             Get Quote
           </Link>
+        </div>
         </div>
       </div>
     </nav>

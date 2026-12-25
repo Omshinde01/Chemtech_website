@@ -1,4 +1,5 @@
 import { Factory, Car, Settings, Wind, Wrench, Layers } from "lucide-react";
+import Reveal from "./Reveal";
 
 const industries = [
   { name: "Investment Casting", icon: Factory, accent: "#3B82F6" },
@@ -14,8 +15,8 @@ function Group({ items, ...props }) {
   return (
     <ul className="flex shrink-0" {...props}>
       {items.map(({ name, icon: Icon, accent }) => (
-        <li key={name} className="flex items-center gap-3 px-9" style={{ "--accent": accent }}>
-          <span className="a-chip flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"><Icon size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+        <li key={name} className="group flex items-center gap-3 px-9" style={{ "--accent": accent }}>
+          <span className="a-chip flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] transition-transform duration-300 group-hover:scale-[1.15]"><Icon size={18} strokeWidth={1.8} aria-hidden="true" /></span>
           <span className="whitespace-nowrap text-sm font-semibold text-[#C8D8E8]">{name}</span>
         </li>
       ))}
@@ -41,12 +42,12 @@ function Row({ items, reverse, decorative }) {
 export default function Industries() {
   return (
     <section id="industries" aria-labelledby="industries-title" className="bg-[#071523] py-20">
-      <div className="mb-12 px-6 text-center">
+      <Reveal className="mb-12 px-6 text-center">
         <h2 id="industries-title" className="text-3xl font-extrabold tracking-tight text-[#F0F6FF] md:text-[44px]">Industries We Serve</h2>
         <p className="mx-auto mt-5 max-w-[440px] text-[15px] leading-relaxed text-[#8BAEC9]">
           Supporting diverse sectors with precision-engineered material solutions built for demanding industrial environments.
         </p>
-      </div>
+      </Reveal>
       <div className="space-y-4 [mask-image:linear-gradient(to_right,transparent,#000_100px,#000_calc(100%-100px),transparent)]">
         <Row items={industries} />
         <Row items={reversed} reverse decorative />

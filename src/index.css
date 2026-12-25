@@ -28,31 +28,40 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .a-card {
   background: rgba(255,255,255,.025);
   border: 1px solid rgba(255,255,255,.08);
-  transition: background .2s, border-color .2s;
+  transition: background .2s, border-color .2s, box-shadow .2s;
 }
 .a-card:hover, .a-card:focus-within {
   background: rgba(255,255,255,.05);
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
-@keyframes hero-in { from { transform: translateY(24px); } to { transform: none; } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
 @keyframes hs-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
 @keyframes stage-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pulse-dot { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes reveal { from { opacity: 0; transform: var(--from); } }
 
 .hs-in { animation: hs-in .4s ease-out both; }
 
-/* Text is never hidden while waiting for JavaScript: motion is CSS only. */
+.lift { transition: transform .3s, background-color .2s, border-color .2s; }
+.lift:hover { transform: translateY(-3px); }
+
+/* Content is never hidden while waiting for JavaScript. See components/Reveal.jsx. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-in { animation: hero-in .7s ease-out; }
+  .hero-in { animation: hero-in .8s ease-out both; }
   .stage-in { animation: stage-in .45s ease-out both; }
   .marquee { animation: marquee 40s linear infinite; }
   .marquee-reverse { animation-direction: reverse; animation-duration: 32s; }
   .marquee:hover { animation-play-state: paused; }
-  @supports (animation-timeline: view()) {
-    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-  }
+  [data-reveal] { --from: translateY(min(40px, 6vh)); }
+  [data-from="left"] { --from: translateX(50px); }
+  [data-from="right"] { --from: translateX(-50px); }
+  [data-from="scale"] { --from: scale(.88); }
+  /* "backwards" releases transform when done, so hover effects on the same element work */
+  [data-reveal="shown"] { animation: reveal .7s cubic-bezier(.22,1,.36,1) var(--delay, 0s) backwards; }
+  @media screen { [data-reveal="hidden"] { opacity: 0; } }
+  .pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

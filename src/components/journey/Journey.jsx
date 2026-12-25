@@ -2,6 +2,7 @@ import { Component, Suspense, useCallback, useEffect, useRef, useState } from "r
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Hand, Pause, Play } from "lucide-react";
 import { useHydrated } from "../../lib/useHydrated";
+import Reveal from "../Reveal";
 import { JOURNEYS } from "./journeys";
 
 const AUTOPLAY_MS = 6500;
@@ -123,10 +124,10 @@ export default function Journey({ slug }) {
   return (
     <section ref={ref} aria-labelledby={titleId} className="px-6 py-20 text-white" style={{ "--accent": accent, "--bg": bg, background: bg }}>
       <div className="mx-auto max-w-6xl">
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <h2 id={titleId} className="text-3xl font-bold leading-tight md:text-4xl">{title}</h2>
           <p className="mt-4 leading-relaxed text-gray-300">{intro}</p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-5">
           <div className="min-w-0 lg:col-span-3">
@@ -200,11 +201,11 @@ export default function Journey({ slug }) {
         </div>
 
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
-          {TRUST_POINTS.map((t) => (
-            <li key={t.title} className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+          {TRUST_POINTS.map((t, i) => (
+            <Reveal as="li" key={t.title} delay={i * 0.1} className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
               <p className="font-medium text-white">{t.title}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-gray-400">{t.body}</p>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import SEO from "../components/SEO";
+import Reveal from "../components/Reveal";
 import ProductCard from "../components/ProductCard";
 import { categories, customCategory } from "../data/productData";
 import { SITE_URL } from "../lib/site";
@@ -61,14 +62,15 @@ export default function Products() {
       />
 
       <header className="mx-auto max-w-[1140px] px-6 pb-12 pt-28 sm:px-8">
-        <p className="mb-6 inline-block rounded border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-blue-400">Engineered Material Solutions</p>
-        <h1 className="mb-5 max-w-[780px] text-4xl font-extrabold leading-tight tracking-tight text-[#F0F6FF] md:text-[58px]">
+        <Reveal as="p" load className="mb-6 inline-flex items-center gap-2 rounded border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-blue-400"><span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-blue-400" />Engineered Material Solutions</Reveal>
+        <Reveal as="h1" load delay={0.08} className="mb-5 max-w-[780px] text-4xl font-extrabold leading-tight tracking-tight text-[#F0F6FF] md:text-[58px]">
           Precision Materials for{" "}
           <span className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">Industrial Manufacturing</span>
-        </h1>
-        <p className="mb-8 max-w-[640px] leading-relaxed text-[#8BAEC9]">
+        </Reveal>
+        <Reveal as="p" load delay={0.14} className="mb-8 max-w-[640px] leading-relaxed text-[#8BAEC9]">
           High-performance investment casting waxes, advanced mold release agents, industrial structural adhesives, and protective metal coatings — formulated with strict batch consistency for foundries and precision manufacturers.
-        </p>
+        </Reveal>
+        <Reveal load delay={0.2}>
         <input
           type="search"
           value={query}
@@ -77,6 +79,7 @@ export default function Products() {
           aria-label="Search the product catalogue"
           className="w-full max-w-[520px] rounded-[10px] border border-white/15 bg-white/5 px-4 py-3.5 text-base placeholder:text-[#8BAEC9]"
         />
+        </Reveal>
         <p role="status" className="mt-3 min-h-5 text-sm text-[#8BAEC9]">{q ? `${count} ${count === 1 ? "product" : "products"} found` : ""}</p>
       </header>
 
@@ -89,7 +92,7 @@ export default function Products() {
         </div>
       </nav>
 
-      <div className="mx-auto max-w-[1140px] px-6 py-14 sm:px-8">
+      <div key={selected?.key || "all"} className={`mx-auto max-w-[1140px] px-6 py-14 sm:px-8 ${selected ? "stage-in" : ""}`}>
         {count === 0 && (
           <p className="mb-14 rounded-xl border border-white/10 p-9 text-center text-[#8BAEC9]">
             No products matched “{query}”. <Link to="/contact" className="text-blue-400 underline">Ask our chemical engineering team</Link> about a custom formulation.
@@ -97,14 +100,16 @@ export default function Products() {
         )}
         {shown.map((c) => (
           <section key={c.key} id={c.key} aria-labelledby={`${c.key}-title`} className="mb-20 scroll-mt-32" style={{ "--accent": c.accent }}>
+            <Reveal>
             <p className="a-text mb-2 text-[11px] font-bold uppercase tracking-widest">Category {c.number}</p>
             <h2 id={`${c.key}-title`} className="mb-3 text-2xl font-bold tracking-tight text-[#F0F6FF] md:text-4xl">
               {c.slug ? <Link to={`/${c.slug}`} className="hover:underline">{c.label}</Link> : c.label}
             </h2>
             <p className="mb-8 max-w-[640px] text-[15px] leading-relaxed text-[#8BAEC9]">{c.description}</p>
+            </Reveal>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {c.products.map((p) => (
-                <ProductCard key={p.title} product={p} accent={c.accent} to={p.slug ? `/${c.slug}/${p.slug}` : contactFor(p.title)} cta={p.slug ? undefined : "Discuss your requirement"} />
+              {c.products.map((p, i) => (
+                <ProductCard key={p.title} index={i} product={p} accent={c.accent} to={p.slug ? `/${c.slug}/${p.slug}` : contactFor(p.title)} cta={p.slug ? undefined : "Discuss your requirement"} />
               ))}
             </div>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
@@ -115,16 +120,18 @@ export default function Products() {
         ))}
 
         <section aria-labelledby="advantages-title" className="border-t border-white/5 pt-12">
+          <Reveal>
           <h2 id="advantages-title" className="mb-3 text-center text-2xl font-bold text-[#F0F6FF]">Engineered Quality Across All Material Lines</h2>
           <p className="mx-auto mb-10 max-w-[600px] text-center text-sm text-[#8BAEC9]">
             From initial raw material testing to final production certification, Chemtech Specialty adheres to rigorous industrial quality control.
           </p>
+          </Reveal>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {ADVANTAGES.map(([title, desc]) => (
-              <li key={title} className="rounded-[10px] border border-white/5 bg-white/[0.02] p-5">
+            {ADVANTAGES.map(([title, desc], i) => (
+              <Reveal as="li" key={title} delay={i * 0.08} className="rounded-[10px] border border-white/5 bg-white/[0.02] p-5">
                 <h3 className="mb-1.5 text-[15px] font-semibold">{title}</h3>
                 <p className="text-[13px] leading-relaxed text-[#8BAEC9]">{desc}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </section>
